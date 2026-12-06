@@ -1,0 +1,12 @@
+Ananya Verma
++91 91234 56789
+
+Education
+XYZ College of Engineering — B.Tech Computer Science
+2023 - 2027 | CGPA: 7.8/10
+
+Skills
+Python, HTML, CSS, Git
+
+Interests
+Web Development, Competitive Programming

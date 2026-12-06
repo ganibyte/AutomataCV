@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#070b1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="AutomataCV" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <title>AutomataCV — Resumes, Parsed by Automata</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+  <!-- Animated Background Canvas -->
+  <canvas id="bg" aria-hidden="true"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="topbar" role="banner">
+    <div class="topbar-inner">
+      <a href="#" class="brand" aria-label="AutomataCV Home">
+        <span class="brand-icon" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+            <circle cx="7" cy="14" r="4" stroke="currentColor" stroke-width="2" />
+            <circle cx="21" cy="7" r="3.5" stroke="currentColor" stroke-width="2" />
+            <circle cx="21" cy="21" r="3.5" stroke="currentColor" stroke-width="2" />
+            <circle cx="21" cy="21" r="1.5" fill="currentColor" />
+            <path d="M10.8 12.4L17.6 8.6M10.8 15.6L17.6 19.4" stroke="currentColor" stroke-width="1.8"
+              stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">Automata<span class="brand-accent">CV</span></span>
+      </a>
+
+      <nav class="topbar-actions" aria-label="Primary actions">
+        <button type="button" id="install-btn" class="btn btn-primary btn-sm" hidden>
+          📲 Install app
+        </button>
+        <button type="button" id="viva-btn" class="btn btn-ghost">
+          <span aria-hidden="true">🎓</span> Viva Mode
+        </button>
+        <button type="button" id="theme-toggle" class="btn btn-ghost btn-icon" aria-label="Toggle light and dark theme"
+          title="Toggle light/dark theme">
+          <span class="theme-icon-dark" aria-hidden="true">☀️</span>
+          <span class="theme-icon-light" aria-hidden="true">🌙</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- Hero Section -->
+    <section class="hero" aria-labelledby="hero-title">
+      <p class="hero-eyebrow">Theory of Computation • Zero-Dependency Automata Engine</p>
+      <h1 id="hero-title" class="hero-title">
+        <span id="typing-headline">Resumes, parsed by Automata.</span><span class="typing-cursor"
+          aria-hidden="true"></span>
+      </h1>
+      <p class="hero-subtitle">
+        Every email, URL, skill, and section is extracted from scratch using Thompson's NFA,
+        Subset Construction, Moore's DFA Minimization, and a Recursive-Descent CFG Parser.
+      </p>
+      <ul class="pill-list" aria-label="Core algorithms">
+        <li class="pill pill-cyan">Thompson NFA</li>
+        <li class="pill pill-violet">Subset construction</li>
+        <li class="pill pill-pink">DFA minimization</li>
+        <li class="pill pill-cyan">CFG parse tree</li>
+        <li class="pill pill-violet">O(n) scanning</li>
+      </ul>
+    </section>
+
+    <!-- Two-Column Workspace -->
+    <section class="workspace-grid" aria-label="Resume extraction workspace">
+      <!-- Left Column: Input Card -->
+      <article class="glass-card input-card">
+        <div class="card-header">
+          <div>
+            <h2 class="card-title">Resume Input</h2>
+            <p class="card-subtitle">Paste resume text or drop a <code>.txt</code> / <code>.md</code> file</p>
+          </div>
+          <span id="input-stats" class="mono-badge" aria-live="polite">0 chars • 0 lines</span>
+        </div>
+
+        <div id="drop-zone" class="drop-zone">
+          <label for="resume-input" class="sr-only">Resume text</label>
+          <textarea id="resume-input" class="resume-textarea"
+            placeholder="Paste your resume text here, click 'Load sample', or drag & drop a .txt file..."
+            spellcheck="false"></textarea>
+          <div class="drop-overlay" aria-hidden="true">
+            <span>Drop file to load resume text</span>
+          </div>
+        </div>
+
+        <input type="file" id="file-input" accept=".txt,.md,.text,.pdf" hidden />
+
+        <div class="action-bar">
+          <button type="button" id="btn-extract" class="btn btn-primary">
+            ⚡ Extract
+          </button>
+          <button type="button" id="btn-sample" class="btn btn-secondary">
+            Load sample
+          </button>
+          <button type="button" id="btn-upload" class="btn btn-secondary">
+            Upload
+          </button>
+          <button type="button" id="btn-clear" class="btn btn-ghost">
+            Clear
+          </button>
+        </div>
+
+        <div class="export-bar">
+          <span class="export-label">Export:</span>
+          <button type="button" id="btn-json" class="btn btn-sm btn-outline">Download JSON</button>
+          <button type="button" id="btn-csv" class="btn btn-sm btn-outline">Download CSV</button>
+          <button type="button" id="btn-print" class="btn btn-sm btn-outline">Print report</button>
+        </div>
+      </article>
+
+      <!-- Right Column: Results & Automata Tabs Card -->
+      <article class="glass-card output-card">
+        <div class="tabs-bar" role="tablist" aria-label="Analysis views">
+          <button type="button" role="tab" id="tab-extracted" aria-selected="true" aria-controls="panel-extracted"
+            class="tab-btn active">
+            Extracted
+          </button>
+          <button type="button" role="tab" id="tab-highlight" aria-selected="false" aria-controls="panel-highlight"
+            class="tab-btn" tabindex="-1">
+            Highlight
+          </button>
+          <button type="button" role="tab" id="tab-automata" aria-selected="false" aria-controls="panel-automata"
+            class="tab-btn" tabindex="-1">
+            Automata Lab
+          </button>
+          <button type="button" role="tab" id="tab-grammar" aria-selected="false" aria-controls="panel-grammar"
+            class="tab-btn" tabindex="-1">
+            Grammar
+          </button>
+          <button type="button" role="tab" id="tab-playground" aria-selected="false" aria-controls="panel-playground"
+            class="tab-btn" tabindex="-1">
+            Playground
+          </button>
+          <button type="button" role="tab" id="tab-score" aria-selected="false" aria-controls="panel-score"
+            class="tab-btn" tabindex="-1">
+            Score
+          </button>
+        </div>
+
+        <div class="tab-panels">
+          <!-- Tab 1: Extracted -->
+          <section id="panel-extracted" role="tabpanel" aria-labelledby="tab-extracted" class="tab-panel active">
+            <div id="extracted-output" class="panel-scroll">
+              <div class="empty-state">
+                <p>Click <strong>Load sample</strong> or paste a resume, then press <strong>Extract</strong> to view
+                  structured fields, skills, and timing metrics.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 2: Highlight -->
+          <section id="panel-highlight" role="tabpanel" aria-labelledby="tab-highlight" class="tab-panel" hidden>
+            <div class="highlight-legend" aria-label="Match color legend">
+              <span class="legend-chip legend-email">Email</span>
+              <span class="legend-chip legend-url">URLs</span>
+              <span class="legend-chip legend-phone">Phone</span>
+              <span class="legend-chip legend-date">Dates</span>
+              <span class="legend-chip legend-cgpa">CGPA/%</span>
+              <span class="legend-chip legend-skill">Skills</span>
+            </div>
+            <div id="highlight-output" class="highlight-box panel-scroll">
+              <div class="empty-state">
+                <p>Run <strong>Extract</strong> to highlight all non-overlapping DFA matches inline.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 3: Automata Lab -->
+          <section id="panel-automata" role="tabpanel" aria-labelledby="tab-automata" class="tab-panel" hidden>
+            <div class="lab-controls">
+              <label class="field-group">
+                <span class="field-label">Field / Pattern</span>
+                <select id="lab-pattern-select" class="input-control">
+                  <option value="demo">(a|b)*abb (Demo)</option>
+                  <option value="email">Email</option>
+                  <option value="phone">Phone</option>
+                  <option value="cgpa">CGPA / %</option>
+                  <option value="dates">Dates</option>
+                </select>
+              </label>
+              <label class="field-group flex-grow">
+                <span class="field-label">Regex</span>
+                <input type="text" id="lab-regex-input" class="input-control mono" value="(a|b)*abb" />
+              </label>
+              <div class="field-group">
+                <span class="field-label">View</span>
+                <div class="segmented" role="group" aria-label="Automaton type">
+                  <button type="button" class="seg-btn active" data-automaton="minDfa">Min DFA</button>
+                  <button type="button" class="seg-btn" data-automaton="dfa">DFA</button>
+                  <button type="button" class="seg-btn" data-automaton="nfa">NFA</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="trace-bar">
+              <input type="text" id="trace-input" class="input-control mono flex-grow"
+                placeholder="Test string to animate (e.g. babb)" value="babb" />
+              <button type="button" id="btn-trace-run" class="btn btn-sm btn-primary">Animate Trace</button>
+              <button type="button" id="btn-trace-step" class="btn btn-sm btn-secondary">Step</button>
+            </div>
+
+            <div id="automata-stats" class="mono-stats"></div>
+            <div id="automata-graph" class="graph-stage" aria-label="Automaton state diagram"></div>
+            <div id="trace-steps" class="trace-steps"></div>
+          </section>
+
+          <!-- Tab 4: Grammar -->
+          <section id="panel-grammar" role="tabpanel" aria-labelledby="tab-grammar" class="tab-panel" hidden>
+            <div class="cfg-spec">
+              <h3>Context-Free Grammar (CFG)</h3>
+              <pre class="mono cfg-rules">Resume  → Header Section+
+Section → Title Entry+
+Entry   → Line+</pre>
+            </div>
+            <div id="parse-tree-output" class="panel-scroll">
+              <div class="empty-state">
+                <p>Run <strong>Extract</strong> to build the recursive-descent CFG parse tree.</p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 5: Playground -->
+          <section id="panel-playground" role="tabpanel" aria-labelledby="tab-playground" class="tab-panel" hidden>
+            <div class="playground-controls">
+              <label class="field-group">
+                <span class="field-label">Custom Regex (compiled by engine.js)</span>
+                <input type="text" id="pg-regex" class="input-control mono" value="(a|b)*abb" />
+              </label>
+              <label class="field-group">
+                <span class="field-label">Test Text (fullMatch &amp; scan)</span>
+                <textarea id="pg-test-input" class="input-control mono pg-textarea" rows="3">babb</textarea>
+              </label>
+              <button type="button" id="btn-pg-run" class="btn btn-primary btn-sm">Run Engine</button>
+            </div>
+            <div id="pg-output" class="panel-scroll">
+              <div class="empty-state">
+                <p>Enter any regex and test string to inspect postfix, NFA/DFA sizes, <code>fullMatch</code>, and
+                  <code>scan</code>.
+                </p>
+              </div>
+            </div>
+          </section>
+
+          <!-- Tab 6: Score -->
+          <section id="panel-score" role="tabpanel" aria-labelledby="tab-score" class="tab-panel" hidden>
+            <div id="score-output" class="panel-scroll">
+              <div class="empty-state">
+                <p>Run <strong>Extract</strong> to calculate your resume completeness score out of 100 and improvement
+                  tips.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Viva Mode Modal -->
+  <div id="viva-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="viva-title" hidden>
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <div>
+          <h2 id="viva-title" class="card-title">🎓 Theory of Computation — Viva Mode</h2>
+          <p class="card-subtitle">Quick defense Q&amp;A for AutomataCV's formal language architecture</p>
+        </div>
+        <button type="button" id="viva-close" class="btn btn-ghost btn-icon" aria-label="Close Viva Mode">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <details class="viva-item" open>
+          <summary>1. How does Thompson's Construction build an ε-NFA?</summary>
+          <p>
+            After converting the regex to postfix via the <strong>Shunting-Yard algorithm</strong>, each
+            character class becomes a 2-state NFA fragment. Union (<code>|</code>), concatenation,
+            and Kleene closures (<code>*</code>, <code>+</code>, <code>?</code>) compose fragments using
+            <code>ε</code>-transitions in <code>O(|r|)</code> states and edges.
+          </p>
+        </details>
+
+        <details class="viva-item">
+          <summary>2. How does Subset Construction convert an ε-NFA to a DFA?</summary>
+          <p>
+            Each DFA state corresponds to a set of NFA states. Starting from <code>ε-closure({q0})</code>,
+            we repeatedly compute <code>ε-closure(move(T, a))</code> for every alphabet symbol interval
+            until no new state sets are discovered.
+          </p>
+        </details>
+
+        <details class="viva-item">
+          <summary>3. Why do we minimize the DFA using Moore's Algorithm?</summary>
+          <p>
+            Subset construction can produce redundant equivalent states. <strong>Moore's partition refinement</strong>
+            splits states into accepting and non-accepting groups, then iteratively refines groups
+            whenever two states transition to different groups on the same symbol, yielding the unique minimal DFA.
+          </p>
+        </details>
+
+        <details class="viva-item">
+          <summary>4. Why are Email, Phone, URLs, Dates, CGPA, and Skills Regular (Type-3)?</summary>
+          <p>
+            Each of these fields has finite memory requirements and can be described by a regular expression
+            with finite union, concatenation, and Kleene star — no unbounded nesting or balanced counting is needed.
+            Scanning with a DFA runs in <strong>O(n)</strong> time using maximal munch (longest match).
+          </p>
+        </details>
+
+        <details class="viva-item">
+          <summary>5. Why is the Resume Document Structure a Context-Free Grammar (Type-2)?</summary>
+          <p>
+            Hierarchical nesting (<code>Resume → Header Section+</code>, <code>Section → Title Entry+</code>,
+            <code>Entry → Line+</code>) is naturally modeled by a CFG and parsed via a deterministic
+            <strong>recursive-descent parser</strong> that produces a structured parse tree.
+          </p>
+        </details>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="engine.js"></script>
+  <script src="extractors.js"></script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function (err) {
+          console.warn('Service worker registration failed:', err);
+        });
+      });
+    }
+  </script>
+</body>
+
+</html>

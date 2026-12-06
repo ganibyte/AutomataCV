@@ -1,0 +1,28 @@
+Priya Nair
+priya.nair@cloudtech.io | priya.personal@gmail.com | +1 (555) 234-5678
+linkedin.com/in/priya-nair-swe | github.com/priyanair | https://priyanair.dev
+
+Summary
+Full-stack Software Engineer with 3+ years of experience building scalable distributed backends and modern web applications.
+
+Education
+National Institute of Technology Surathkal — B.Tech in Information Technology
+2018 - 2022 | CGPA: 8.75/10
+
+Experience
+Software Engineer — Nimbus Cloud Systems
+Jul 2022 - Present
+Designed high-throughput REST API and GraphQL services in Go, TypeScript, and Node.js.
+Managed Kubernetes clusters on AWS with Terraform, Docker, Prometheus, and Grafana.
+Optimized PostgreSQL and Redis caching layers, reducing p99 latency by 42%.
+
+Projects
+Distributed Task Scheduler
+Jan 2022 - May 2022
+Built a fault-tolerant job queue in Rust and PostgreSQL with CI/CD via GitHub Actions.
+
+Skills
+Languages: Go, TypeScript, JavaScript, Python, Rust, SQL
+Web & Databases: React, Next.js, Node.js, GraphQL, REST API, PostgreSQL, Redis, MongoDB
+Cloud & DevOps: AWS, Docker, Kubernetes, Terraform, GitHub Actions, CI/CD, Linux, Prometheus, Grafana
+CS Core & Soft Skills: Distributed Systems, System Design, Microservices, Algorithms, Leadership, Agile, Scrum

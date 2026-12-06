@@ -1,0 +1,33 @@
+Rohan Kulkarni
+rohan.kulkarni@research.edu | +91 98201-44556
+linkedin.com/in/rohan-kulkarni-ai | github.com/rohankulkarni
+
+Summary
+Graduate Data Science & Machine Learning researcher focused on NLP, LLMs, and Computer Vision.
+
+Education
+Indian Institute of Science Bangalore — M.Tech in Artificial Intelligence
+2024 - 2026 | CGPA: 9.21/10
+
+Pune Institute of Computer Technology — B.E. in Computer Engineering
+2020 - 2024 | 94.6%
+
+Experience
+ML Research Intern — VisionLab India
+May 2025 - Aug 2025
+Fine-tuned transformer models with PyTorch, Hugging Face, and LangChain for document QA.
+Built data ingestion pipelines in Python, Pandas, NumPy, and FastAPI deployed on GCP.
+
+Projects
+Medical Image Segmentation with U-Net
+Sep 2024 - Dec 2024
+Trained TensorFlow and Keras segmentation models with OpenCV preprocessing.
+
+Skills
+Languages: Python, SQL, C++, Bash
+Data/AI: Machine Learning, Deep Learning, NLP, Computer Vision, PyTorch, TensorFlow, Scikit-learn, Pandas, NumPy, Hugging Face, LangChain, OpenCV, LLM
+Tools & Cloud: Git, Jupyter, Docker, GCP, Linux, BigQuery
+Soft Skills: Critical Thinking, Presentation, Collaboration, Analytical Thinking
+
+Publications
+Efficient Attention Mechanisms for Low-Resource Indic NLP (2025)
